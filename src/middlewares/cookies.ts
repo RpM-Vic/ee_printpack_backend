@@ -77,14 +77,17 @@ export const validateTokenAPI = async (req: AuthRequest, res: Response, next: Ne
 
   const denyAccess = () => {
     // For API routes, always return JSON
-    if (req.path.startsWith('/api/')) {
+    console.log(req.path)
+    if (req.originalUrl.startsWith('/api')) {
+      console.log("denying api")
       res.status(403).json({   
         ok: false,
         message: "Please log in to proceed"
       });
     } else {
+      console.log("denying non api")
       // For non-API routes, redirect
-      res.redirect('/auth');
+      res.redirect('/');
     }
     console.log("denying access");
   };

@@ -26,8 +26,9 @@ auth.post('/',async (req, res) => {
     }
 
     const { email, password } = validationResult.data
+    const emailTrimedLowercase=email.trim().toLowerCase()
 
-    const user = await getUserByEmail(email)
+    const user = await getUserByEmail(emailTrimedLowercase)
     if (!user) {
       return res.status(404).json({
         message: "User not found"
@@ -40,7 +41,7 @@ auth.post('/',async (req, res) => {
       })
     }
 
-    const token=generateAndSerializeToken(email,eAccessGranted.Granted,user?.user_id,user.name,user.roles)
+    const token=generateAndSerializeToken(emailTrimedLowercase,eAccessGranted.Granted,user?.user_id,user.name,user.roles)
 
     res.setHeader('Set-Cookie', token).status(201).json({
       ok: true,
@@ -93,7 +94,7 @@ auth.post('/signup',async(req:Request,res)=>{
 
   //the user is valid
   const trimedName=name.trim()
-  const trimedEmail=email.trim()
+  const trimedEmail=email.trim().lowercase()
   const prospect:IUser={name:trimedName,email:trimedEmail,password}
   try{
     const user=await getUserByEmail(email)
