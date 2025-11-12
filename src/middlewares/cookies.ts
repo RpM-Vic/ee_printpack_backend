@@ -169,7 +169,7 @@ export const validateTokenAPI = async (req: AuthRequest, res: Response, next: Ne
 
 
 
-export const emptyCookie: () => Promise<string>=async()=>{
+export const emptyCookie: () => string=()=>{
   const serialized=serialize("MyTokenName","",{
     path:"/",
     maxAge: 0, //this are secconds, don't trust anyone telling the opposite

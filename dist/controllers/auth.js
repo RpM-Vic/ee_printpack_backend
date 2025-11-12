@@ -81,7 +81,7 @@ auth.post('/signup', async (req, res) => {
     }
     //the user is valid
     const trimedName = name.trim();
-    const trimedEmail = email.trim().lowercase();
+    const trimedEmail = email.trim().toLowerCase();
     const prospect = { name: trimedName, email: trimedEmail, password };
     try {
         const user = await getUserByEmail(email);
@@ -112,11 +112,22 @@ auth.post('/signup', async (req, res) => {
         });
     }
 });
-auth.get('/logout', async (req, res) => {
-    const serialized = await emptyCookie();
-    // Set the cleared cookie in the response header
-    res.setHeader('Set-Cookie', serialized).json({
-        message: "You are logged out now",
-        ok: true
-    });
+auth.get('/logout', (req, res) => {
+    try {
+        const serialized = emptyCookie();
+        res.setHeader('Set-Cookie', serialized);
+        // Always return success - even if cookie clearing "fails"
+        return res.json({
+            message: "You are logged out now",
+            ok: true
+        });
+    }
+    catch (error) {
+        // This should rarely happen, but ensures the endpoint never crashes
+        console.error('Logout error:', error);
+        return res.json({
+            message: "You are logged out now",
+            ok: true
+        });
+    }
 });

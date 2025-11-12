@@ -119,7 +119,7 @@ export const validateTokenAPI = async (req, res, next) => {
         return denyAccess(); // Added return
     }
 };
-export const emptyCookie = async () => {
+export const emptyCookie = () => {
     const serialized = serialize("MyTokenName", "", {
         path: "/",
         maxAge: 0, //this are secconds, don't trust anyone telling the opposite
